@@ -1,0 +1,68 @@
+#map {
+  width: 100%;
+}
+
+.state {
+  fill: var(--land-color);
+  stroke: #555;
+  stroke-width: 0.5px;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.state:hover {
+  fill: var(--hover-color);
+  stroke: var(--land-border);
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px var(--hover-color));
+}
+
+.tooltip {
+  position: absolute;
+  padding: 8px 12px;
+  background: var(--tooltip-bg);
+  border-radius: 8px;
+  pointer-events: none;
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  overflow-x: hidden;
+}
+
+.tooltip {
+  box-sizing: border-box;
+  max-width: min(360px, 45%);
+  word-break: break-word;
+  white-space: normal;
+}
+
+#map-svg-wrapper {
+  width: 100%;
+  height: auto;
+  position: relative;
+}
+
+#map-svg-wrapper {
+  overflow: hidden;
+}
+
+#map-svg-wrapper > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mobile: make tooltips and map spacing friendlier on small screens */
+@media (max-width: 720px) {
+  .tooltip {
+    font-size: 12px;
+    padding: 6px 8px;
+    max-width: 85%;
+    word-wrap: break-word;
+    box-sizing: border-box;
+  }
+
+  #map-svg-wrapper {
+    padding: 0 8px;
+  }
+}
